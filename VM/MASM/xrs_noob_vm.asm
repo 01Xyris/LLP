@@ -46,14 +46,14 @@ vm_push PROC value:DWORD
 
     lea ecx, vm.stack
     mov DWORD PTR [ecx + eax*4], ebx
-    inc vm.stack_ptr         ; udpate stack_ptr c:
+    inc vm.stack_ptr         ; udpate stack* c:
 
     RET
 vm_push ENDP
 
 vm_pop PROC
     mov eax, vm.stack_ptr
-    dec vm.stack_ptr         ; udpate stack_ptr :3
+    dec vm.stack_ptr         ; udpate stack* :3
     mov eax, vm.stack_ptr
 
     lea ecx, vm.stack
@@ -103,4 +103,5 @@ start:
     
     push 0
     call ExitProcess
+
 END start
